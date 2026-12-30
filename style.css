@@ -767,3 +767,133 @@ body{
 @media (prefers-reduced-motion: reduce){
   .ambient-bg::after,.lock-ambient::after{animation:none;}
 }
+
+/* ============ نسخة كريسماس أوضح ============ */
+.christmas-garland{
+  position:fixed;
+  z-index:5;
+  top:0;
+  left:0;
+  right:0;
+  height:34px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-evenly;
+  padding:0 5%;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));
+}
+.christmas-garland::before{
+  content:"";
+  position:absolute;
+  top:3px;
+  left:0;
+  right:0;
+  height:22px;
+  border-bottom:3px solid #174d3a;
+  border-radius:0 0 50% 50%;
+}
+.christmas-garland span{
+  position:relative;
+  z-index:1;
+  width:12px;
+  height:12px;
+  margin-top:9px;
+  border-radius:50%;
+  color:transparent;
+  background:#e04c5e;
+  box-shadow:0 0 12px #e04c5e;
+  animation:garlandBlink 1.8s ease-in-out infinite alternate;
+}
+.christmas-garland span:nth-of-type(even){
+  background:#f1c96b;
+  box-shadow:0 0 12px #f1c96b;
+  animation-delay:.7s;
+}
+.christmas-garland span:nth-of-type(3n){
+  background:#6ed0a2;
+  box-shadow:0 0 12px #6ed0a2;
+  animation-delay:1.2s;
+}
+.christmas-garland i{display:none;}
+@keyframes garlandBlink{to{opacity:.45;transform:scale(.8);}}
+
+.lock-card{
+  overflow:hidden;
+  background:
+    linear-gradient(145deg, rgba(28,92,67,.94), rgba(102,25,42,.96) 62%, rgba(49,16,31,.98)),
+    var(--bg-panel);
+  border:2px solid rgba(241,201,107,.68);
+  box-shadow:0 25px 80px rgba(0,0,0,.6), 0 0 35px rgba(185,54,74,.22);
+}
+.lock-card::after{
+  content:"✦  ❄  ✦  ❄  ✦  ❄  ✦";
+  position:absolute;
+  bottom:.5rem;
+  left:0;
+  right:0;
+  text-align:center;
+  color:rgba(234,247,255,.4);
+  font-size:.75rem;
+  letter-spacing:.6rem;
+  pointer-events:none;
+}
+.christmas-tree{
+  font-size:3.4rem;
+  line-height:1;
+  margin-top:-.35rem;
+  filter:drop-shadow(0 7px 8px rgba(0,0,0,.35));
+  animation:treeWiggle 3s ease-in-out infinite;
+}
+@keyframes treeWiggle{
+  0%,100%{transform:rotate(-2deg) translateY(0);}
+  50%{transform:rotate(2deg) translateY(-4px);}
+}
+.christmas-badge{
+  color:#ffe7a6;
+  text-shadow:0 0 10px rgba(241,201,107,.4);
+}
+.lock-title{color:#fff1c7;}
+.lock-sub{color:#d9eee1;}
+.lock-input{
+  background:rgba(12,35,27,.65);
+  border-color:rgba(241,201,107,.6);
+}
+.lock-btn{
+  font-size:1.05rem;
+  border:1px solid rgba(255,241,199,.4);
+  background:linear-gradient(135deg, #d94256, #a51f3c 48%, #18704e);
+  box-shadow:0 8px 22px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.christmas-kicker{
+  font-size:1rem;
+  padding:.6rem 1.2rem;
+  color:#fff0c2;
+  border:1px solid rgba(241,201,107,.58);
+  background:linear-gradient(90deg, #1c7653, #b52f46, #1c7653);
+  box-shadow:0 0 22px rgba(185,54,74,.28);
+}
+.hero::before{
+  content:"❄";
+  position:absolute;
+  top:8rem;
+  right:12%;
+  color:rgba(234,247,255,.65);
+  font-size:2.5rem;
+  animation:snowPulse 2.4s ease-in-out infinite;
+}
+.hero::after{
+  content:"❄";
+  position:absolute;
+  top:14rem;
+  left:13%;
+  color:rgba(234,247,255,.55);
+  font-size:1.8rem;
+  animation:snowPulse 2.8s ease-in-out infinite reverse;
+}
+@keyframes snowPulse{50%{transform:translateY(12px) rotate(20deg);opacity:.35;}}
+
+@media (max-width:600px){
+  .christmas-garland{padding:0 2%;}
+  .christmas-garland span{width:9px;height:9px;}
+}
