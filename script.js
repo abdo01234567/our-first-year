@@ -1,5 +1,5 @@
 /* =========================================================
-   عبدالرحمن ❤ رُدين — منطق الموقع
+   عبدالرحمن ❤ رُدي — منطق الموقع
    كل الذكريات بتتقرأ من data/memories.json
    لإضافة ذكرى جديدة: افتح memories.json وضيف عنصر جديد
    ========================================================= */
@@ -66,7 +66,7 @@ async function loadData() {
     state.data = {
       couple: {
         nameA: 'عبدالرحمن',
-        nameB: 'رُدين',
+        nameB: 'رُدي',
         startDate: '2025-07-01T00:00:00',
         heroTagline: 'من هنا بدأت حكايتنا'
       },
@@ -98,7 +98,8 @@ function applyHero() {
 }
 
 function startCounter() {
-  const start = new Date(state.data.couple.startDate).getTime();
+  const startDate = new Date(state.data.couple.startDate);
+  const elYears = document.getElementById('c-years');
   const elDays = document.getElementById('c-days');
   const elHours = document.getElementById('c-hours');
   const elMins = document.getElementById('c-mins');
@@ -106,7 +107,17 @@ function startCounter() {
 
   function tick() {
     const now = Date.now();
-    let diff = Math.max(0, now - start);
+    const nowDate = new Date(now);
+    let years = Math.max(0, nowDate.getFullYear() - startDate.getFullYear());
+    let anniversary = new Date(startDate);
+    anniversary.setFullYear(startDate.getFullYear() + years);
+    if (anniversary > nowDate) {
+      years -= 1;
+      anniversary = new Date(startDate);
+      anniversary.setFullYear(startDate.getFullYear() + years);
+    }
+
+    let diff = Math.max(0, now - anniversary.getTime());
 
     const day = 24 * 60 * 60 * 1000;
     const hour = 60 * 60 * 1000;
@@ -120,6 +131,7 @@ function startCounter() {
     diff -= mins * min;
     const secs = Math.floor(diff / 1000);
 
+    elYears.textContent = years.toLocaleString('ar-EG');
     elDays.textContent = days.toLocaleString('ar-EG');
     elHours.textContent = String(hours).padStart(2, '0');
     elMins.textContent = String(mins).padStart(2, '0');
