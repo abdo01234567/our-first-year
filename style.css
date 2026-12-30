@@ -657,3 +657,113 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   transition:opacity .8s ease, transform .8s ease;
 }
 .reveal.in-view{opacity:1; transform:translateY(0);}
+
+/* ============ لمسة الكريسماس ============ */
+:root{
+  --christmas-red:#b9364a;
+  --christmas-green:#1f6b51;
+  --christmas-ice:#eaf7ff;
+}
+
+body{
+  background:
+    radial-gradient(circle at 12% 8%, rgba(31,107,81,.18), transparent 22rem),
+    radial-gradient(circle at 88% 18%, rgba(185,54,74,.16), transparent 20rem),
+    var(--bg-deep);
+}
+
+.ambient-bg,
+.lock-ambient{
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(31,107,81,.32), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 85% 90%, rgba(185,54,74,.25), transparent 60%),
+    var(--bg-deep);
+}
+
+.ambient-bg::after,
+.lock-ambient::after{
+  content:"❄  ❅   ❄    ❅  ❄   ❅    ❄";
+  position:absolute;
+  inset:-3rem 0 auto;
+  color:rgba(234,247,255,.62);
+  font-size:1.4rem;
+  letter-spacing:2.4rem;
+  line-height:5rem;
+  white-space:nowrap;
+  animation:snowDrift 16s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes snowDrift{
+  from{transform:translate3d(-3rem,-2rem,0);}
+  to{transform:translate3d(3rem,105vh,0);}
+}
+
+.christmas-kicker{
+  color:var(--christmas-ice);
+  font-size:.78rem;
+  letter-spacing:1.5px;
+  background:linear-gradient(90deg, rgba(31,107,81,.8), rgba(185,54,74,.8));
+  border:1px solid rgba(234,247,255,.2);
+  border-radius:999px;
+  padding:.45rem .9rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+  opacity:0;
+  animation:fadeUp .9s ease forwards;
+}
+
+.hero-ornament{
+  filter:drop-shadow(0 0 12px rgba(234,247,255,.2));
+}
+
+.hero-names .name{
+  color:#f3d89c;
+  text-shadow:0 0 25px rgba(232,206,154,.35), 0 3px 0 rgba(185,54,74,.35);
+}
+
+.hero-names .heart{color:#e35b6b;}
+
+.counter .unit,
+.tl-card,
+.letter-card,
+.closing-card,
+.lock-card{
+  border-color:rgba(31,107,81,.5);
+  box-shadow:0 14px 34px var(--shadow), inset 0 1px 0 rgba(234,247,255,.06);
+}
+
+.counter .unit:nth-child(even){border-color:rgba(185,54,74,.5);}
+
+.lock-card::before,
+.closing-card::before{
+  content:"";
+  position:absolute;
+  inset:.55rem;
+  border:1px solid rgba(185,54,74,.28);
+  border-radius:inherit;
+  pointer-events:none;
+}
+
+.christmas-badge{
+  color:var(--christmas-ice);
+  font-size:.9rem;
+  letter-spacing:.25rem;
+  margin-bottom:.25rem;
+  filter:drop-shadow(0 0 8px rgba(234,247,255,.3));
+}
+
+.lock-btn{
+  background:linear-gradient(135deg, var(--christmas-red), #8c2134 55%, var(--christmas-green));
+  color:#fff7e9;
+  box-shadow:0 8px 20px rgba(185,54,74,.22);
+}
+
+.lock-btn:hover{box-shadow:0 10px 26px rgba(31,107,81,.3);}
+
+.section-eyebrow{color:#d9b56e;}
+.section-title .accent{color:#e35b6b;}
+.footer .heart-mini{color:#e35b6b;}
+
+@media (prefers-reduced-motion: reduce){
+  .ambient-bg::after,.lock-ambient::after{animation:none;}
+}
