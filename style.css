@@ -897,3 +897,128 @@ body{
   .christmas-garland{padding:0 2%;}
   .christmas-garland span{width:9px;height:9px;}
 }
+
+/* ============ إعادة تصميم كريسماس كاملة ============ */
+body{
+  background:#071b17;
+  color:#fff8e7;
+}
+.lock-screen{
+  background:
+    radial-gradient(circle at 50% 20%, rgba(217,55,77,.28), transparent 18rem),
+    linear-gradient(135deg, #071b17 0%, #0b3025 48%, #4a1425 100%);
+}
+.lock-ambient{
+  opacity:.9;
+  background:
+    radial-gradient(circle at 15% 85%, rgba(31,174,112,.2), transparent 16rem),
+    radial-gradient(circle at 85% 15%, rgba(234,197,91,.18), transparent 14rem),
+    transparent;
+}
+.lock-screen::before,
+.lock-screen::after{
+  position:absolute;
+  color:rgba(255,255,255,.22);
+  font-size:clamp(2rem,6vw,4.5rem);
+  pointer-events:none;
+}
+.lock-screen::before{content:"❄  ✦  ❄"; top:10%; left:8%; transform:rotate(-12deg);}
+.lock-screen::after{content:"❄  ✦  ❄"; right:8%; bottom:12%; transform:rotate(12deg);}
+.lock-card{
+  width:min(100%,430px);
+  padding:2.4rem 2rem 2.7rem;
+  border:0;
+  border-radius:28px;
+  background:
+    linear-gradient(180deg, rgba(255,248,224,.13), transparent 20%),
+    linear-gradient(145deg, #12563f 0%, #0b3428 52%, #651c32 100%);
+  box-shadow:0 28px 90px rgba(0,0,0,.62), 0 0 0 8px rgba(255,255,255,.04), 0 0 55px rgba(211,52,78,.35);
+  isolation:isolate;
+}
+.lock-card::before{
+  inset:10px;
+  border:1px solid rgba(255,230,150,.55);
+  border-radius:20px;
+  z-index:-1;
+}
+.lock-card::after{
+  bottom:.9rem;
+  color:#f5d680;
+}
+.christmas-tree{
+  font-size:4.6rem;
+  margin:0 0 .4rem;
+  filter:drop-shadow(0 12px 10px rgba(0,0,0,.35));
+}
+.christmas-badge{
+  font-size:1rem;
+  letter-spacing:.35rem;
+  color:#ffe6a1;
+}
+.lock-ornament{display:none;}
+.lock-title{
+  margin-top:.5rem;
+  font-size:clamp(1.9rem,7vw,2.7rem);
+  color:#fff7dd;
+  text-shadow:0 3px 0 rgba(88,16,36,.6);
+}
+.lock-sub{color:#d9f2df;font-size:1rem;}
+.lock-input{
+  height:56px;
+  border:2px solid rgba(255,224,131,.7);
+  background:rgba(1,23,17,.7);
+  border-radius:16px;
+  font-size:1.2rem;
+}
+.lock-btn{
+  height:56px;
+  border-radius:16px;
+  font-size:1.15rem;
+  background:linear-gradient(90deg, #e03e58, #ba2747 48%, #178257);
+  box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+.site-content{background:transparent;}
+.christmas-garland{height:45px;}
+.christmas-garland::before{height:31px;border-bottom-width:4px;}
+.christmas-garland span{width:16px;height:16px;margin-top:13px;}
+.hero{
+  min-height:100svh;
+  padding-top:6rem;
+  background:
+    linear-gradient(180deg, rgba(4,27,21,.2), rgba(4,27,21,.72)),
+    radial-gradient(ellipse at center, rgba(184,39,68,.18), transparent 52%);
+}
+.hero::before{content:"🎁";top:24%;right:10%;font-size:clamp(2rem,8vw,5rem);opacity:.75;}
+.hero::after{content:"⭐";top:30%;left:10%;font-size:clamp(1.7rem,7vw,4rem);opacity:.75;}
+.christmas-kicker{
+  order:-1;
+  font-size:clamp(1rem,3vw,1.3rem);
+  font-weight:700;
+  padding:.75rem 1.5rem;
+  border-radius:14px 14px 30px 30px;
+  background:linear-gradient(90deg,#a91f3b,#e04459 45%,#16845a);
+  box-shadow:0 12px 30px rgba(0,0,0,.35), 0 0 25px rgba(225,64,89,.22);
+}
+.hero-names .name{font-size:clamp(3rem,11vw,6.5rem);color:#ffe5a0;}
+.hero-names .heart{font-size:clamp(2rem,6vw,3.5rem);color:#ff5067;}
+.hero-tagline{font-size:clamp(1.15rem,3vw,1.5rem);color:#d6f2df;}
+.counter .unit{
+  min-width:90px;
+  padding:1rem .7rem .8rem;
+  border:2px solid rgba(255,215,113,.38);
+  border-radius:20px 20px 8px 8px;
+  background:linear-gradient(145deg,rgba(17,91,65,.85),rgba(104,24,45,.85));
+}
+.counter .unit:nth-child(even){border-color:rgba(255,95,112,.5);}
+.section{padding-top:7rem;}
+.section-eyebrow{color:#f0c967;font-weight:700;}
+.section-title{color:#fff8e7;}
+.section-title .accent{color:#ff5a6f;}
+.tl-card,.letter-card,.closing-card{
+  background:linear-gradient(145deg,rgba(16,79,57,.95),rgba(91,22,42,.92));
+  border:2px solid rgba(242,201,103,.28);
+  border-radius:24px 8px 24px 8px;
+}
+.gallery-grid .g-item{border:2px solid rgba(242,201,103,.32);border-radius:20px 6px 20px 6px;}
+.closing-card{background:linear-gradient(145deg,#135d43,#701e35);}
+.footer{color:#c9e7d2;}
